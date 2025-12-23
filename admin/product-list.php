@@ -12,7 +12,7 @@
 </head>
 <body>
     <?php
-    require_once('../model/header.php');
+    // require_once('../model/header.php');
 // require_once("../model/connect.php");
     require_once('../model/connect.php');
     error_reporting(2);
@@ -53,6 +53,10 @@ alert(\"Thêm sản phẩm thất bại!\");
             <div class="col-lg-12 col-md-12 col-sm-12 col-xs-12">
                 <h1 class="page-header"> Danh sách sản phẩm </h1>
             </div><!-- /.col -->
+            <a href="product-add.php" class="btn btn-success"> Thêm sản phẩm </a>
+                                               
+
+<table class="table table-striped table-bordered table-hover">
 
             <table class="table table-striped table-bordered table-hover" id="dataTables-example">
                 <thead>

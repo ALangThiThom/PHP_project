@@ -14,7 +14,7 @@
         $status = 0;
 
         $image = basename($_FILES["FileImage"]["name"]);
-        if ($image == null || $image = '')
+        if ($image == null || $image == '')
         {
             $image = $_POST['image'];
             $uploadOk = 0;

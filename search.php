@@ -11,7 +11,7 @@ if (isset($_POST['search'])) {
     // 1️⃣ Có chữ "rẻ" → dưới 200k
     if (strpos($keyword, 'rẻ') !== false) {
         $sql = "SELECT id, image, name, price FROM products 
-                WHERE price < 200000";
+                WHERE price < 180000";
     }
 
     // 2️⃣ Nếu trong chuỗi CÓ SỐ (300, 300k, giá từ 300...)

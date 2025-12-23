@@ -4,7 +4,6 @@
 ?>
 <content>
     <div class="container">
-        <p>Hello</p>
         <div class=" col-sm-12 col-md-12 wow zoomIn">
             <div id="myCarousel" class="carousel slide" data-ride="carousel">
                 <!-- Indicators -->

@@ -173,23 +173,6 @@
 											</div>
 										</div>
 									</div><!-- /form-group -->
-
-									<div class="form-group">
-    									<div class="input-form">
-        									<div class="input-group">
-            									<span class="input-group-addon">
-                									<i class="fa fa-user fa-lg"></i>
-            											</span>
-            										<select name="role" class="form-control" required>
-                										<option value="">-- Chọn quyền đăng nhập --</option>
-                											<option value="0">Admin</option>
-                											<option value="1">Người dùng</option>
-            													</select>
-        													</div>
-    													</div>
-													</div>
-												</div><!-- /form-group -->
-
 									<div class="form-group">
 										<input type="submit" name="submit" class="btn btn-info btn-block btn-lg" value="Đăng nhập">
 									</div><!-- /form-group -->

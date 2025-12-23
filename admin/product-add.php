@@ -88,7 +88,7 @@
                     <div class="form-group">
                         <label> Chọn hình ảnh sản phẩm </label>
                         <input type="file" name="FileImage" required>
-                        <span style="color: red"><?php echo $notimage; ?></span>
+                        <span style="color: red"><?php echo $noimage; ?></span>
                     </div>
                     <!-- //Chọn hình ảnh sản phẩm -->
 
@@ -109,9 +109,9 @@
                             <button type="submit" name="addProduct" class="btn btn-warning btn-block btn-lg"> Thêm
                             </button>
 
-                            <input type="submit"></input>
+                            <!-- <input type="submit"></input> -->
 
-                            < < < <div class="col-md-6 col-sm-6 col-xs-6">
+                            <div class="col-md-6 col-sm-6 col-xs-6">
                                 <button type="reset" class="btn btn-default btn-block btn-lg"
                                     style="background: gray; color:white;"> Thiết lập lại </button>
                         </div>

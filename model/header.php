@@ -114,18 +114,19 @@
                                         <span class="fa fa-shopping-cart"></span>&nbsp;
                                         <span id="cart-total">
                                             <?php
-                                                if(isset($_SESSION['cart']))
-                                                {
-                                                    $cart = $_SESSION['cart'];
-                                                    $sl = count($_SESSION['cart']);
-                                                    echo $sl;
-                                                }
-                                                else {
-                                                    echo "0";
-                                                }
-                                            ?>
-                                        </span> sản phẩm
-                                    </button>
+                                        if (isset($_SESSION['cart'])) {
+                                            $cart = $_SESSION['cart'];
+                                            $sl = 0;
+                                            foreach ($cart as $item):
+                                                $sl += $item['qty'];
+                                            endforeach;
+                                            echo $sl;
+                                        } else {
+                                            echo "0";
+                                        }
+                                        ?>
+                                    </span> sản phẩm
+                                </button>
                                 </a>
                                 <div class="mini-cart-content shopping_cart">
 

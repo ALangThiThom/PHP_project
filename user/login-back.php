@@ -6,37 +6,38 @@ if (isset($_POST['submit'])) {
 
     $username = $_POST['username'];
     $password = $_POST['password'];
-    $role_choose = (int)$_POST['role'];
 
-    $sql = "SELECT * FROM users 
-            WHERE username='$username' 
-            AND password=md5('$password')";
+$sqlAdmin = "SELECT * FROM admin 
+                 WHERE username='$username' 
+                 AND password='$password'"; // admin KHÔNG md5
 
-    $res = mysqli_query($conn, $sql);
+    $rsAdmin = mysqli_query($conn, $sqlAdmin);
 
-    if (mysqli_num_rows($res) > 0) {
-
-        $row = mysqli_fetch_assoc($res);
-
-        if ((int)$row['role'] !== $role_choose) {
-            header("location:login.php?error=role");
-            exit();
-        }
-
-        $_SESSION['username'] = $row['username'];
-        $_SESSION['id-user']  = $row['id'];
-        $_SESSION['role']     = (int)$row['role'];
-
-        if ($row['role'] == 0) {
-            header("location:../admin/product-list.php");
-        } else {
-            header("location:../index.php");
-        }
-        exit();
-
-    } else {
-        header("location:login.php?error=wrong");
+    if (mysqli_num_rows($rsAdmin) == 1) {
+        $_SESSION['admin'] = $username;
+        header("Location: ../admin/product-list.php");
         exit();
     }
+
+    /* ================== 2️⃣ KIỂM TRA USER ================== */
+    $sqlUser = "SELECT * FROM users 
+                WHERE username='$username' 
+                AND password=md5('$password')";
+
+    $rsUser = mysqli_query($conn, $sqlUser);
+
+    if (mysqli_num_rows($rsUser) > 0) {
+        $_SESSION['username'] = $username;
+
+        $row = mysqli_fetch_assoc($rsUser);
+        $_SESSION['id-user'] = $row['id'];
+
+        header("Location: ../index.php?ls=1");
+        exit();
+    }
+
+    /* ================== 3️⃣ SAI HẾT ================== */
+    $_SESSION['error'] = 'Tên đăng nhập hoặc mật khẩu không hợp lệ!';
+    header("Location: ../user/login.php?error=wrong");
+    exit();
 }
-?>
